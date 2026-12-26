@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview Questions & Answers Guide</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --accent-stress: #d63384;
+            --text-dark: #212529;
+            --question-color: #dc3545;
+            /* Red Question Color */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 12px;
+        }
+
+        /* TOP CORNER MODE SWITCH */
+        .mode-container {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .form-switch .form-check-input {
+            width: 2.8em;
+            height: 1.4em;
+            cursor: pointer;
+        }
+
+        /* 100% FULL-WIDTH SEARCH BAR */
+        .search-wrap {
+            width: 100%;
+            margin-bottom: 12px;
+        }
+
+        #accordionSearch {
+            width: 100% !important;
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            border: 1.5px solid #cbd5e1;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s ease-in-out;
+        }
+
+        #accordionSearch:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+            outline: none;
+        }
+
+        /* STRESS / PRONUNCIATION HIGHLIGHT */
+        .stress {
+            color: black;
+            font-weight: 700;
+            /* padding: 1px 4px; */
+            /* border-radius: 4px; */
+            text-transform: uppercase;
+            border-bottom: #d63384;
+            width: 100%;
+        }
+
+        /* ACCORDION STYLING */
+        .accordion-item {
+            border: 1px solid #cbd5e1;
+            margin-bottom: 8px;
+            border-radius: 8px !important;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        }
+
+        .accordion-button {
+            font-weight: 700;
+            color: var(--question-color) !important;
+            /* Red Question Color */
+            background-color: #ffffff;
+            padding: 0.9rem 1rem;
+            font-size: 0.98rem;
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--question-color) !important;
+            background-color: #fff5f5;
+            box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+        }
+
+        .accordion-body {
+            background-color: #ffffff;
+            line-height: 1.65;
+            font-size: 0.95rem;
+            padding: 1rem;
+            color: #212529;
+        }
+
+        /* SEARCH HIGHLIGHT MARK */
+        mark {
+            background-color: #fef08a;
+            color: #854d0e;
+            padding: 0 2px;
+            border-radius: 2px;
+            font-weight: bold;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 576px) {
+            body {
+                padding: 8px;
+            }
+
+            #accordionSearch {
+                padding: 0.7rem 0.85rem;
+                font-size: 0.95rem;
+            }
+
+            .accordion-button {
+                font-size: 0.9rem;
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. MODE SWITCH (Top Right Corner) -->
+    <div class="mode-container">
+        <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
+            <span class="small fw-semibold text-secondary">Accent Mode</span>
+            <input class="form-check-input m-0" type="checkbox" id="modeToggle" role="switch" onchange="toggleMode()"
+                aria-label="Toggle Stress Mode">
+        </div>
+    </div>
+
+    <!-- 2. 100% FULL-WIDTH SEARCH BAR -->
+    <div class="search-wrap">
+        <label for="accordionSearch" class="visually-hidden">Search Questions</label>
+        <input type="search" id="accordionSearch" class="form-control"
+            placeholder="Search questions only (e.g., KPI, KRA, Tell me...)" oninput="liveSearchAccordion()"
+            aria-label="Search input" />
+    </div>
+
+    <!-- 3. QUESTIONS LIST -->
+    <main id="main-content">
+        <div class="accordion" id="interviewAccordion">
+            <!-- Questions Injected Dynamically -->
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+
+        const normalQuestions =
+            [
+    {
+        question: "1. Can you introduce yourself and walk me through your work profile as a Quality Analyst?",
+        answer: "Hi, I have around 4 years of experience working as a Quality Analyst in call centers. My main job was to listen to customer calls, chats, and emails to check if agents are doing things right. I usually check scores like CSAT, NPS, call handle time, and hold time. I also do calibration meetings with team leaders to make sure everyone is checking calls the same way. Apart from checking calls, I find out why mistakes happen, help train agents, reduce RTO (return orders), make sure people follow company rules, and give feedback to help them improve."
+    },
+    {
+        question: "2. How do you evaluate calls and ensure compliance with company standards and SOPs?",
+        answer: "To check calls, I use standard checklists and QA forms based on company rules. Whether it is an order confirmation call, an Ayurvedic product call, or a sales call, I look at a few main things: whether agents follow the script, whether they give correct product details and pricing, whether they take proper customer consent and confirm the delivery address and payment mode, and whether they talk politely. After checking, I write down all the scores and details in Excel or Google Sheets so we can share it with management."
+    },
+    {
+        question: "3. What methods or tools do you use to analyze quality gaps and manage defects?",
+        answer: "I use basic quality tools, scorecards, and QA forms to track mistakes. If I see that too many fake orders are happening, RTO is increasing, or customers are giving bad feedback, I don't just look at one person's mistake. I try to find the real root cause—like whether agents don't know the product well, if the script is wrong, or if there is a system issue. Once I find the problem, I talk to team leaders to arrange extra training, update the rules, and run daily meetings to fix it."
+    },
+    {
+        question: "4. How do you handle RTO (Return to Origin) reduction and order verification quality?",
+        answer: "RTO and order cancellations are big problems in e-commerce and wellness. To control this, I focus heavily on checking orders before they are shipped out. I check if the customer clearly understood the product benefits, price, and how to use it. I make sure agents properly confirm the delivery address, phone number, and payment type (COD or prepaid). I also check why orders get cancelled or returned, and then I work closely with the calling, dispatch, and delivery teams to fix those issues so successful deliveries go up."
+    },
+    {
+        question: "5. What are Calibrations, and why are they important in your role as a QA?",
+        answer: "Calibration is a meeting where Quality Analysts, Team Leaders, and managers all listen to the exact same call recording and score it using the same sheet. After that, we match our scores to see if anyone gave different ratings. This is very important because it removes personal bias, brings the quality team and operations team on the same page, and ensures that every agent is checked fairly and gets the same type of feedback."
+    },
+    {
+        question: "6. How do you provide feedback to agents, especially when dealing with repeated performance errors or low scores?",
+        answer: "I always keep feedback simple, clear, and based on actual data, never personal. When an agent keeps making mistakes or gets low scores, I sit down with them one-on-one and we listen to the call together so they can hear where things went wrong. First, I appreciate the good things they did so they don't feel demotivated. Then I explain how their mistake affects the business, like lowering CSAT or increasing RTO. Finally, we decide on an action plan together and I check their performance over the next few days."
+    },
+    {
+        question: "7. What key performance indicators (KPIs) do you track to measure the success of your QA process?",
+        answer: "To see if my quality process is working well, I track a few main things: audit scores and how well agents follow company rules, customer happiness scores like CSAT and NPS, call handling time, hold time, and first-call resolution. I also track business results, like a reduction in fake or duplicate orders, fewer cancellations and RTOs, and how much agent performance improves after feedback and training."
+    },
+
+    {
+        question: "1. Can you introduce yourself and walk me through your work profile as a Quality Analyst?",
+        answer: "Hi, I have around 4 years of experience working as a Quality Analyst in call centers. My main job was to listen to customer calls, chats, and emails to check if agents are doing things right. I usually check scores like CSAT, NPS, call handle time, and hold time. I also do calibration meetings with team leaders to make sure everyone is checking calls the same way. Apart from checking calls, I find out why mistakes happen, help train agents, reduce RTO (return orders), make sure people follow company rules, and give feedback to help them improve."
+    },
+    {
+        question: "2. How do you evaluate calls and ensure compliance with company standards and SOPs?",
+        answer: "To check calls, I use standard checklists and QA forms based on company rules. Whether it is an order confirmation call, an Ayurvedic product call, or a sales call, I look at a few main things: whether agents follow the script, whether they give correct product details and pricing, whether they take proper customer consent and confirm the delivery address and payment mode, and whether they talk politely. After checking, I write down all the scores and details in Excel or Google Sheets so we can share it with management."
+    },
+    {
+        question: "3. What methods or tools do you use to analyze quality gaps and manage defects?",
+        answer: "I use tools like MS Excel, Google Sheets, standard QA scorecards, and basic quality frameworks. I also use the 7 Quality Tools (like check sheets, Pareto charts, and cause-and-effect diagrams) to find the exact root cause of errors. If I see that too many fake orders are happening or RTO is increasing, I don't just look at one person's mistake. I track the trend in Excel/Sheets, find out why it is happening (like unclear product details or bad scripts), and then work with team leaders to run training and fix the issue."
+    },
+    {
+        question: "4. What certifications do you hold or consider necessary to work as a professional Quality Analyst?",
+        answer: "To be a strong QA professional, having proper certifications really helps. I have knowledge and training in Six Sigma, CQE (Certified Quality Engineer), and CQA (Certified Quality Auditor). These certifications are very helpful because they teach you how to manage defects, reduce errors, follow proper QA methodologies, and improve overall process quality step-by-step in a company."
+    },
+    {
+        question: "5. How do you use Excel and Google Sheets in your daily work as a QA?",
+        answer: "I use MS Excel and Google Sheets heavily every day. I use them to maintain call audit records, create performance dashboards, and track daily, weekly, and monthly quality reports. I use formulas like VLOOKUP, pivot tables, and charts to analyze data, find error trends (like common mistakes agents make), track CSAT and RTO numbers, and share clear, easy-to-read reports with management and team leaders."
+    },
+    {
+        question: "6. How do you handle RTO (Return to Origin) reduction and order verification quality?",
+        answer: "RTO and order cancellations are big problems in e-commerce and wellness. To control this, I focus heavily on checking orders before they are shipped out. I check if the customer clearly understood the product benefits, price, and how to use it. I make sure agents properly confirm the delivery address, phone number, and payment type (COD or prepaid). I also check why orders get cancelled or returned, and then I work closely with the calling, dispatch, and delivery teams to fix those issues so successful deliveries go up."
+    },
+    {
+        question: "7. What are Calibrations, and why are they important in your role as a QA?",
+        answer: "Calibration is a meeting where Quality Analysts, Team Leaders, and managers all listen to the exact same call recording and score it using the same sheet. After that, we match our scores to see if anyone gave different ratings. This is very important because it removes personal bias, brings the quality team and operations team on the same page, and ensures that every agent is checked fairly and gets the same type of feedback."
+    },
+    {
+        question: "8. How do you provide feedback to agents, especially when dealing with repeated performance errors or low scores?",
+        answer: "I always keep feedback simple, clear, and based on actual data, never personal. When an agent keeps making mistakes or gets low scores, I sit down with them one-on-one and we listen to the call together so they can hear where things went wrong. First, I appreciate the good things they did so they don't feel demotivated. Then I explain how their mistake affects the business, like lowering CSAT or increasing RTO. Finally, we decide on an action plan together and I check their performance over the next few days."
+    },
+    {
+        question: "9. How do you handle an irate or angry customer during call monitoring or live handling?",
+        answer: "When I evaluate or handle an angry customer, the first rule is to stay calm and never take it personally. I let the customer speak completely without interrupting, listen carefully to their problem, and use a polite and positive tone. I apologize for the trouble and show empathy so they feel understood. Finally, I work quickly to find a clear solution and explain it nicely. Good handling turns an upset customer into a happy one."
+    },
+    {
+        question: "10. What key performance indicators (KPIs) do you track to measure the success of your QA process?",
+        answer: "To see if my quality process is working well, I track a few main things: audit scores and how well agents follow company rules, customer happiness scores like CSAT and NPS, call handling time, hold time, and first-call resolution. I also track business results, like a reduction in fake or duplicate orders, fewer cancellations and RTOs, and how much agent performance improves after feedback and training."
+    },
+    {
+        question: "11. What major challenges have you faced as a Quality Analyst, and how did you overcome them?",
+        answer: "As a Quality Analyst, I faced a few common challenges. One major challenge was dealing with agent resistance during feedback. When I first pointed out mistakes, agents used to get defensive or demotivated. To overcome this, I changed my approach—instead of just pointing out errors, I started sitting with them, listening to the call together, appreciating their good work first, and showing them how fixing the error would help them score better and reduce RTO. Another challenge was high RTO and order cancellations in e-commerce and wellness. I tackled this by doing deep-dive analysis in Excel, identifying why verification calls were failing, updating the checklists, and running daily briefings with team leaders to ensure strict customer consent and address verification. Finally, maintaining consistency across different evaluators was tough, which we solved by regularly conducting calibration sessions to make sure everyone followed the exact same scoring standards."
+    }
+
+
+]
+
+
+        let isStressMode = false;
+        const accordion = document.getElementById("interviewAccordion");
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderAccordion();
+        });
+
+        // Function to find and wrap ALL hyphenated stress words (e.g., BEE-pee-OH, YOOZ-ing)
+        function formatStressedWords(text) {
+            if (!text) return "";
+
+            // REGEX BREAKDOWN:
+            // Finds any word containing one or more hyphens connecting syllables
+            // e.g., BEE-pee-OH, YOOZ-ing, ex-PEER-ience, 1st-party
+            const hyphenatedStressRegex = /\b([a-zA-Z0-9]+(-[a-zA-Z0-9]+)+)\b/g;
+
+            return text.replace(hyphenatedStressRegex, (match) => {
+                // Exclude standard date/time ranges or non-phonetic hyphens if needed
+                return `<span class="stressed-word-box">${match}</span>`;
+            });
+        }
+
+
+        // 1. RENDER ACCORDION
+        function renderAccordion() {
+            const dataSet = isStressMode ? stressQuestions : normalQuestions;
+            accordion.innerHTML = "";
+
+            dataSet.forEach((item, index) => {
+                // Store the original question in a data-attribute to avoid index mapping bugs
+                accordion.insertAdjacentHTML("beforeend", `
+            <div class="accordion-item" id="item-${index}">
+                <h2 class="accordion-header" id="q${index + 1}">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#a${index + 1}" aria-expanded="false" aria-controls="a${index + 1}">
+                        <span class="q-title" data-original="${encodeURIComponent(item.question)}">${item.question}</span>
+                    </button>
+                </h2>
+                <div id="a${index + 1}" class="accordion-collapse collapse" aria-labelledby="q${index + 1}"
+                    data-bs-parent="#interviewAccordion">
+                    <div class="accordion-body">${item.answer}</div>
+                </div>
+            </div>
+        `);
+            });
+
+            // Re-apply live search filter if query exists
+            liveSearchAccordion();
+        }
+
+        // 2. TOGGLE MODE FUNCTION
+        function toggleMode() {
+            const modeToggle = document.getElementById("modeToggle");
+            isStressMode = modeToggle.checked;
+            renderAccordion();
+        }
+
+        // Safe Text Highlighting
+        // Helper function: Highlights matching word inside a border box
+        function highlightTextInNode(node, query) {
+            if (!query) return;
+
+            // Escape special regex characters
+            const escapedQuery = query.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+            const regex = new RegExp(`(${escapedQuery})`, "gi");
+
+            function traverse(curr) {
+                if (curr.nodeType === 3) { // Text Node
+                    if (curr.nodeValue.toLowerCase().includes(query)) {
+                        const span = document.createElement('span');
+
+                        // <mark> की जगह class="search-word-box" वाला <span> यूज़ करेंगे
+                        span.innerHTML = curr.nodeValue.replace(regex, '<span class="search-word-box">$1</span>');
+
+                        curr.parentNode.replaceChild(span, curr);
+                    }
+                } else if (curr.nodeType === 1 && curr.nodeName !== 'SCRIPT' && !curr.classList.contains('search-word-box')) {
+                    Array.from(curr.childNodes).forEach(traverse);
+                }
+            }
+            traverse(node);
+        }
+        // 3. SEARCH LOGIC (FIXED)
+        function liveSearchAccordion() {
+            const searchInput = document.getElementById("accordionSearch");
+            if (!searchInput) return;
+
+            const input = searchInput.value.trim().toLowerCase();
+            const items = document.querySelectorAll("#interviewAccordion .accordion-item");
+
+            items.forEach((item) => {
+                const questionEl = item.querySelector(".q-title");
+                if (!questionEl) return;
+
+                // Retrieve original question directly from element attribute (no index bugs!)
+                const originalQuestion = decodeURIComponent(questionEl.getAttribute("data-original"));
+
+                // Strip HTML tags safely for clean string comparison
+                const tempDiv = document.createElement("div");
+                tempDiv.innerHTML = originalQuestion;
+                const cleanQuestion = tempDiv.textContent.toLowerCase();
+
+                const isMatch = cleanQuestion.includes(input);
+
+                if (input === "") {
+                    questionEl.innerHTML = originalQuestion;
+                    item.style.display = "block";
+                } else if (isMatch) {
+                    questionEl.innerHTML = originalQuestion;
+                    highlightTextInNode(questionEl, input);
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
